@@ -1,0 +1,26 @@
+# Core & Processing
+faust
+langdetect
+google-generativeai
+
+# Ingestion
+praw
+requests
+confluent-kafka
+
+# Database
+pymongo
+
+# API Backend
+fastapi
+uvicorn[standard]
+websockets
+python-multipart
+pydantic
+
+# CORS (Important for React frontend)
+fastapi.middleware.cors
+
+# Utils
+python-dotenv
+aiohttp
