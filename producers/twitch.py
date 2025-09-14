@@ -53,6 +53,3 @@ class TwitchFetcher:
             top_viewers = [s["viewer_count"] for s in streams[:limit]]
             return top_viewers
         return []
-
-
-

@@ -98,3 +98,9 @@
   color: #94a3b8;
   font-weight: bold;
 }
+
+.game-card-link {
+  text-decoration: none; /* remove underline */
+  color: inherit; /* keep text colors */
+  display: block; /* make link cover the whole card */
+}

@@ -1,6 +1,6 @@
 import requests
-class twitter_fetcher:
-    def __init__(self):
+class TwitterPostsFetcher:
+    def init(self):
         bearer_token = "AAAAAAAAAAAAAAAAAAAAAJyf4AEAAAAAf3fG0fPYqelWNWQ%2FV7hiDDe%2FkoY%3Dmgupsyg9274cXSEVkShRWuwJKCH4figM1xXMIDk9Tmoi6rD5kE"
         self.headers = {"Authorization": f"Bearer {bearer_token}"}
 
@@ -23,9 +23,8 @@ class twitter_fetcher:
             conv_id = tweet["conversation_id"] if "conversation_id" in tweet else tweet["id"]
             replies_url = f"https://api.x.com/2/tweets/search/recent?query=conversation_id:{conv_id}&max_results=5"
             replies_response = requests.get(replies_url, headers=self.headers).json()
-            
+
             replies = replies_response.get("data", [])
             tweeta["responses"]=replies
             full_data.append(tweeta)
         return full_data
-    

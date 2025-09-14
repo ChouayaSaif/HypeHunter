@@ -15,12 +15,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 2rem;
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .logo-icon {
@@ -37,17 +39,88 @@
   -webkit-text-fill-color: transparent;
 }
 
-.beta-tag {
+.alpha-tag {
   background: linear-gradient(135deg, #4ade80, #22c55e);
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 0.7rem;
   font-weight: bold;
+  color: white;
+}
+
+/* Search Bar Styles */
+.search-container {
+  flex: 1;
+  max-width: 600px;
+  margin: 0 2rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.search-bar.focused {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.search-bar .search-icon {
+  font-size: 1.2rem;
+  margin-right: 12px;
+  color: #999;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0;
+}
+
+.search-input::placeholder {
+  color: #888;
+  font-weight: 400;
+}
+
+.keyboard-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+  opacity: 0.6;
+}
+
+.shortcut-key {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.shortcut-plus {
+  font-size: 0.8rem;
+  color: #888;
 }
 
 .nav {
   display: flex;
   gap: 2rem;
+  flex-shrink: 0;
 }
 
 .nav-link {
@@ -80,9 +153,10 @@
 .header-actions {
   display: flex;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
-.search-btn, .user-btn {
+.user-btn {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
@@ -95,13 +169,29 @@
   transition: all 0.3s ease;
 }
 
-.search-btn:hover, .user-btn:hover {
+.user-btn:hover {
   background: rgba(255, 255, 255, 0.2);
   transform: scale(1.1);
 }
 
-.search-icon, .user-icon {
+.user-icon {
   font-size: 1.2rem;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@media (max-width: 1024px) {
+  .search-container {
+    max-width: 400px;
+    margin: 0 1rem;
+  }
+
+  .nav {
+    gap: 1.5rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -109,7 +199,33 @@
     display: none;
   }
 
+  .search-container {
+    margin: 0 1rem;
+  }
+
   .header-content {
-    justify-content: center;
+    gap: 1rem;
+  }
+
+  .keyboard-shortcut {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .search-container {
+    margin: 0 0.5rem;
+  }
+
+  .logo h1 {
+    font-size: 1.4rem;
+  }
+
+  .search-bar {
+    padding: 10px 16px;
+  }
+
+  .search-input {
+    font-size: 0.9rem;
   }
 }
